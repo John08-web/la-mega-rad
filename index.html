@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<!-- ΝΕΟ index.html v2 -->
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#121210" />
+  <title>Ορθόδοξο Ραδιόφωνο</title>
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+<body data-theme="dark-gold">
+  <div class="app">
+
+    <header class="header">
+      <div class="header-main">
+        <h1>ΟΡΘΟΔΟΞΟ ΡΑΔΙΟΦΩΝΟ</h1>
+        <p id="status-bar" class="status">Έτοιμο</p>
+      </div>
+
+      <button id="btn-family-side" class="btn-family-side" type="button" aria-label="Οικογένεια και Υπενθυμίσεις">
+        <span class="side-icon">🔔</span>
+        <span class="side-label">Γιορτές</span>
+        <span id="family-badge-count" class="side-badge hidden">0</span>
+      </button>
+    </header>
+
+    <section id="mini-player" class="mini-player hidden">
+      <div class="mini-player-top">
+        <span id="now-playing-label" class="now-playing-label">Δεν παίζει ήχος</span>
+        <button id="btn-stop" class="btn-stop-mini" type="button">■ ΣΤΟΠ</button>
+      </div>
+      <div class="volume-row">
+        <label for="volume-slider">Ένταση</label>
+        <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.8" />
+      </div>
+    </section>
+
+    <section class="card saint-card">
+      <div class="saint-card-top">
+        <span class="label">ΣΗΜΕΡΑ</span>
+        <p id="today-date" class="muted"></p>
+      </div>
+
+      <p id="today-names" class="names"></p>
+      <div id="saints-boxes" class="saints-boxes"></div>
+      <button id="btn-toggle-more-saints" class="btn-more hidden" type="button"></button>
+      <p class="muted hint-text">Πάτα έναν Άγιο για Βίο και Απολυτίκιο</p>
+    </section>
+
+    <nav class="bottom-nav">
+      <button id="btn-radio" class="nav-btn" type="button">
+        <span class="nav-icon">📻</span>
+        <span>Ραδιόφωνο</span>
+      </button>
+      <button id="btn-open-calendar" class="nav-btn" type="button">
+        <span class="nav-icon">📅</span>
+        <span>Εορτολόγιο</span>
+      </button>
+      <button id="btn-open-ai" class="nav-btn" type="button">
+        <span class="nav-icon">🎨</span>
+        <span>Θέματα</span>
+      </button>
+    </nav>
+
+    <section id="panel-saint-detail" class="card panel saint-detail-panel hidden">
+      <img id="detail-bg-img" class="detail-bg-img hidden" alt="" />
+      <div class="detail-scrim"></div>
+
+      <div class="detail-content">
+        <div class="panel-head">
+          <h3 id="detail-saint-name">Άγιος</h3>
+          <button class="btn-close" data-close="panel-saint-detail" type="button">✕</button>
+        </div>
+
+        <div class="detail-section">
+          <h4 class="detail-heading">ΒΙΟΣ</h4>
+          <p id="detail-bio" class="panel-text"></p>
+        </div>
+
+        <div class="detail-section">
+          <h4 class="detail-heading">ΑΠΟΛΥΤΙΚΙΟ</h4>
+          <p id="detail-apolytikion" class="panel-text"></p>
+          <button id="btn-play-saint-audio" class="btn btn-gold hidden" type="button">
+            🔊 ΑΚΟΥΣΕ ΑΠΟΛΥΤΙΚΙΟ
+          </button>
+          <p id="detail-audio-note" class="muted"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-stations" class="card panel hidden">
+      <div class="panel-head">
+        <h3>Διάλεξε Σταθμό</h3>
+        <button class="btn-close" data-close="panel-stations" type="button">✕</button>
+      </div>
+      <div id="stations-list" class="stations-list"></div>
+    </section>
+
+    <section id="panel-calendar" class="card panel hidden">
+      <div class="panel-head">
+        <h3>Αναζήτηση Ονόματος</h3>
+        <button class="btn-close" data-close="panel-calendar" type="button">✕</button>
+      </div>
+
+      <form id="search-form" class="search-row">
+        <input
+          id="search-input"
+          type="text"
+          placeholder="π.χ. Στέφανος ή Μανώλης"
+          autocomplete="off"
+        />
+        <button class="btn btn-gold" type="submit">Ψάξε</button>
+      </form>
+
+      <div id="search-results" class="search-results"></div>
+    </section>
+
+    <section id="panel-ai" class="card panel hidden">
+      <div class="panel-head">
+        <h3>Θέματα & Πληροφορίες</h3>
+        <button class="btn-close" data-close="panel-ai" type="button">✕</button>
+      </div>
+
+      <p id="ai-text" class="panel-text"></p>
+
+      <div class="detail-section">
+        <h4 class="detail-heading">ΘΕΜΑ ΗΜΕΡΑΣ (ΑΛΛΑΖΕΙ ΑΥΤΟΜΑΤΑ)</h4>
+        <p id="current-theme-label" class="panel-text"></p>
+        <button id="btn-next-theme" class="btn btn-gold" type="button">
+          🎨 Δοκίμασε το επόμενο θέμα
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="family-backdrop" class="drawer-backdrop hidden"></div>
+
+  <aside id="panel-family" class="family-drawer hidden" aria-label="Οικογένεια και Υπενθυμίσεις">
+    <div class="panel-head">
+      <h3>Οικογένεια & Γιορτές</h3>
+      <button id="btn-close-family" class="btn-close" type="button">✕</button>
+    </div>
+
+    <div id="family-upcoming-box" class="upcoming-box hidden"></div>
+
+    <div class="detail-section">
+      <h4 class="detail-heading">ΟΛΕΣ ΟΙ ΥΠΕΝΘΥΜΙΣΕΙΣ</h4>
+      <p class="muted hint-text">
+        Όσα προσθέτεις εσύ μένουν ιδιωτικά στη συσκευή σου και διαγράφονται όποτε θέλεις.
+      </p>
+      <div id="family-list" class="family-list"></div>
+    </div>
+
+    <div class="detail-section">
+      <form id="family-form" class="family-form">
+        <h4 class="detail-heading">ΠΡΟΣΘΗΚΗ ΝΕΑΣ ΥΠΕΝΘΥΜΙΣΗΣ</h4>
+
+        <div class="form-field">
+          <label for="family-name">Όνομα</label>
+          <input
+            id="family-name"
+            type="text"
+            placeholder="π.χ. Θείος Κώστας"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="family-type">Είδος</label>
+          <select id="family-type">
+            <option value="nameday">Ονομαστική Γιορτή</option>
+            <option value="birthday">Γενέθλια</option>
+          </select>
+        </div>
+
+        <div class="date-row">
+          <div class="form-field">
+            <label for="family-day">Ημέρα</label>
+            <select id="family-day"></select>
+          </div>
+          <div class="form-field">
+            <label for="family-month">Μήνας</label>
+            <select id="family-month"></select>
+          </div>
+        </div>
+
+        <div id="year-row" class="form-field hidden">
+          <label for="family-year">Έτος γέννησης (προαιρετικό)</label>
+          <input
+            id="family-year"
+            type="number"
+            min="1900"
+            placeholder="π.χ. 1995"
+          />
+        </div>
+
+        <button class="btn btn-gold" type="submit">
+          + ΑΠΟΘΗΚΕΥΣΗ ΥΠΕΝΘΥΜΙΣΗΣ
+        </button>
+
+        <p id="family-form-msg" class="muted"></p>
+      </form>
+    </div>
+  </aside>
+
+  <audio id="audio-player" preload="none"></audio>
+  <script src="app.js?v=2"></script>
+</body>
+</html>

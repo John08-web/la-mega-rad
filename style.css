@@ -1,0 +1,919 @@
+/* === 12 ΘΕΜΑΤΑ (01, 02, 03, 04, 05, 08 βελτιωμένο, 09 + 11, 12, 13, 14, 15) === */
+
+body[data-theme="byzantine"] {
+  --bg: #210f0d;
+  --bg-gradient: radial-gradient(circle at top, #421d18 0%, #210f0d 70%);
+  --card: #301613;
+  --box-bg: #3e1d19;
+  --box-hover: #4c241f;
+  --border: #633029;
+  --box-border: #875832;
+  --gold: #dfb056;
+  --gold-text: #20100d;
+  --radio: #875024;
+  --stop: #b02828;
+  --text: #f8eed9;
+  --muted: #ccb39c;
+  --input-bg: #1d0d0b;
+  --detail-scrim: linear-gradient(180deg, rgba(33, 15, 13, 0.72), rgba(33, 15, 13, 0.90));
+}
+
+body[data-theme="parchment"] {
+  --bg: #efe5cf;
+  --bg-gradient: radial-gradient(circle at top, #f7f0df 0%, #e7d9bc 80%);
+  --card: #fbf5e8;
+  --box-bg: #f1e6ce;
+  --box-hover: #e7d7b4;
+  --border: #ccb58d;
+  --box-border: #ad8d55;
+  --gold: #8c5e1f;
+  --gold-text: #ffffff;
+  --radio: #5f5b28;
+  --stop: #9e2a25;
+  --text: #2b2013;
+  --muted: #6a5539;
+  --input-bg: #fffdf8;
+  --detail-scrim: linear-gradient(180deg, rgba(251, 245, 232, 0.78), rgba(251, 245, 232, 0.93));
+}
+
+body[data-theme="dark-gold"] {
+  --bg: #121210;
+  --bg-gradient: radial-gradient(circle at top, #282419 0%, #121210 65%);
+  --card: #1e1d1a;
+  --box-bg: #27241e;
+  --box-hover: #322e24;
+  --border: #3d372a;
+  --box-border: #615130;
+  --gold: #e2b355;
+  --gold-text: #1c180f;
+  --radio: #6f6a2e;
+  --stop: #b22c2c;
+  --text: #f5eedc;
+  --muted: #b8af99;
+  --input-bg: #141311;
+  --detail-scrim: linear-gradient(180deg, rgba(20, 18, 14, 0.72), rgba(20, 18, 14, 0.90));
+}
+
+body[data-theme="purple-gold"] {
+  --bg: #1c1021;
+  --bg-gradient: radial-gradient(circle at top, #361d40 0%, #1c1021 70%);
+  --card: #281730;
+  --box-bg: #341e3d;
+  --box-hover: #42264d;
+  --border: #52325f;
+  --box-border: #7a587e;
+  --gold: #e3bc5c;
+  --gold-text: #1c1021;
+  --radio: #67477a;
+  --stop: #ab2936;
+  --text: #f6edf9;
+  --muted: #c6b1cd;
+  --input-bg: #170d1b;
+  --detail-scrim: linear-gradient(180deg, rgba(28, 16, 33, 0.72), rgba(28, 16, 33, 0.90));
+}
+
+body[data-theme="light-liturgical"] {
+  --bg: #f5f2ea;
+  --bg-gradient: radial-gradient(circle at top, #ffffff 0%, #ece6d8 85%);
+  --card: #ffffff;
+  --box-bg: #faf7f0;
+  --box-hover: #f0eadc;
+  --border: #dcd2bc;
+  --box-border: #b89a58;
+  --gold: #9a6e1e;
+  --gold-text: #ffffff;
+  --radio: #5b632d;
+  --stop: #b02a2a;
+  --text: #1e1b16;
+  --muted: #625b4e;
+  --input-bg: #faf8f3;
+  --detail-scrim: linear-gradient(180deg, rgba(255, 255, 255, 0.80), rgba(255, 255, 255, 0.94));
+}
+
+body[data-theme="athos"] {
+  --bg: #171412;
+  --bg-gradient:
+    radial-gradient(circle at 50% 0%, rgba(212, 148, 66, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at top, #352b22 0%, #1d1814 55%, #12100e 100%);
+  --card: #241e19;
+  --box-bg: #2e261f;
+  --box-hover: #3b3026;
+  --border: #554434;
+  --box-border: #8a6a42;
+  --gold: #dfa958;
+  --gold-text: #1c140c;
+  --radio: #735733;
+  --stop: #9c2f25;
+  --text: #f3e9dc;
+  --muted: #bfae98;
+  --input-bg: #15120f;
+  --detail-scrim: linear-gradient(180deg, rgba(23, 20, 18, 0.72), rgba(23, 20, 18, 0.90));
+}
+
+body[data-theme="blue-gold"] {
+  --bg: #0e1726;
+  --bg-gradient: radial-gradient(circle at top, #1d3252 0%, #0e1726 72%);
+  --card: #162338;
+  --box-bg: #1d2f4a;
+  --box-hover: #263d5f;
+  --border: #2c4366;
+  --box-border: #556c85;
+  --gold: #e4b857;
+  --gold-text: #101929;
+  --radio: #2d5c78;
+  --stop: #b03232;
+  --text: #edf2f8;
+  --muted: #a9b8cc;
+  --input-bg: #0c1421;
+  --detail-scrim: linear-gradient(180deg, rgba(14, 23, 38, 0.72), rgba(14, 23, 38, 0.90));
+}
+
+body[data-theme="olive-gold"] {
+  --bg: #1a2415;
+  --bg-gradient: radial-gradient(circle at top, #344425 0%, #1e2817 60%, #141b10 100%);
+  --card: #232f1c;
+  --box-bg: #2c3a23;
+  --box-hover: #37482c;
+  --border: #485b38;
+  --box-border: #7c7a3f;
+  --gold: #d9b654;
+  --gold-text: #1b2212;
+  --radio: #6e7030;
+  --stop: #9e3129;
+  --text: #f2f1e6;
+  --muted: #b6bfa3;
+  --input-bg: #151d11;
+  --detail-scrim: linear-gradient(180deg, rgba(26, 36, 21, 0.72), rgba(26, 36, 21, 0.90));
+}
+
+body[data-theme="marble-gold"] {
+  --bg: #f6f3ee;
+  --bg-gradient: linear-gradient(135deg, #fbfaf7 0%, #f1ece3 40%, #f9f7f3 65%, #ebe4d8 100%);
+  --card: #ffffff;
+  --box-bg: #f7f3eb;
+  --box-hover: #efe8da;
+  --border: #dfd6c6;
+  --box-border: #bfa26e;
+  --gold: #8e6728;
+  --gold-text: #ffffff;
+  --radio: #452e1e;
+  --stop: #9c2b27;
+  --text: #2a2219;
+  --muted: #6e6152;
+  --input-bg: #fcfaf6;
+  --detail-scrim: linear-gradient(180deg, rgba(255, 255, 255, 0.80), rgba(255, 255, 255, 0.94));
+}
+
+body[data-theme="amber-honey"] {
+  --bg: #26160a;
+  --bg-gradient: radial-gradient(circle at top, #5f3812 0%, #341d0c 58%, #1e1107 100%);
+  --card: #341e0e;
+  --box-bg: #452711;
+  --box-hover: #573115;
+  --border: #6e411d;
+  --box-border: #b3782c;
+  --gold: #f0ae3f;
+  --gold-text: #261507;
+  --radio: #9e6518;
+  --stop: #ab3022;
+  --text: #fbf0de;
+  --muted: #d4b692;
+  --input-bg: #1e1107;
+  --detail-scrim: linear-gradient(180deg, rgba(38, 22, 10, 0.72), rgba(38, 22, 10, 0.90));
+}
+
+body[data-theme="sky-gold"] {
+  --bg: #192b3f;
+  --bg-gradient: radial-gradient(circle at top, #3b5e82 0%, #20364f 58%, #142233 100%);
+  --card: #213750;
+  --box-bg: #2a4463;
+  --box-hover: #355478;
+  --border: #44658a;
+  --box-border: #8093a6;
+  --gold: #e4bf6b;
+  --gold-text: #152333;
+  --radio: #39688c;
+  --stop: #b03636;
+  --text: #f0f4f8;
+  --muted: #b4c7db;
+  --input-bg: #142233;
+  --detail-scrim: linear-gradient(180deg, rgba(25, 43, 63, 0.72), rgba(25, 43, 63, 0.90));
+}
+
+body[data-theme="emerald-gold"] {
+  --bg: #0c2b24;
+  --bg-gradient: radial-gradient(circle at top, #175447 0%, #0f362e 60%, #08201b 100%);
+  --card: #113a31;
+  --box-bg: #17493e;
+  --box-hover: #1e5c4e;
+  --border: #286e5e;
+  --box-border: #5a8c76;
+  --gold: #e0be63;
+  --gold-text: #0c261f;
+  --radio: #206b57;
+  --stop: #ad3430;
+  --text: #eaf6f2;
+  --muted: #a6ccc0;
+  --input-bg: #09211b;
+  --detail-scrim: linear-gradient(180deg, rgba(12, 43, 36, 0.72), rgba(12, 43, 36, 0.90));
+}
+
+/* === ΒΑΣΙΚΟΙ ΚΑΝΟΝΕΣ ΣΕΛΙΔΑΣ === */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  }
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+body {
+  background-color: var(--bg);
+  background-image: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+  padding: 14px 14px 28px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.app {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* === ΚΕΦΑΛΙΔΑ & ΠΛΑΪΝΟ ΚΟΥΜΠΙ ΓΙΟΡΤΩΝ === */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-main h1 {
+  color: var(--gold);
+  font-size: clamp(1.1rem, 4.6vw, 1.75rem);
+  letter-spacing: 0.05em;
+  line-height: 1.15;
+}
+
+.status {
+  margin-top: 3px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  min-height: 1.2em;
+}
+
+.status.playing {
+  color: #3da83a;
+  font-weight: 700;
+}
+
+.status.loading {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.status.error {
+  color: #d64545;
+  font-weight: 700;
+}
+
+.btn-family-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 64px;
+  padding: 7px 10px;
+  background: var(--card);
+  border: 1.5px solid var(--gold);
+  border-radius: 14px;
+  color: var(--text);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.btn-family-side:active {
+  transform: scale(0.95);
+}
+
+.side-icon {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.side-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.side-badge {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--gold-text);
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--bg);
+}
+
+.side-badge.is-today {
+  background: #d92d20;
+  color: #ffffff;
+}
+
+/* === ΚΡΥΦΟ MINI-PLAYER (ΕΜΦΑΝΙΖΕΤΑΙ ΜΟΝΟ ΟΤΑΝ ΠΑΙΖΕΙ ΗΧΟΣ) === */
+
+.mini-player {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--card);
+  border: 1.5px solid var(--gold);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+
+.mini-player-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.now-playing-label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--gold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btn-stop-mini {
+  background: var(--stop);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 7px 14px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.btn-stop-mini:active {
+  transform: scale(0.96);
+}
+
+.volume-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.volume-row input {
+  flex: 1;
+  accent-color: var(--gold);
+}
+
+/* === ΚΟΙΝΑ ΚΟΥΜΠΙΑ === */
+
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 11px 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: transform 0.08s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--gold-text);
+}
+
+.btn-station {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--box-bg);
+  color: var(--text);
+  border: 1px solid var(--box-border);
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.btn-station:hover {
+  border-color: var(--gold);
+  background: var(--box-hover);
+}
+
+/* === ΚΑΡΤΑ ΣΗΜΕΡΙΝΩΝ ΑΓΙΩΝ & ΚΥΚΛΙΚΕΣ ΦΩΤΟΓΡΑΦΙΕΣ === */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 15px;
+}
+
+.saint-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.saint-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.label {
+  color: var(--gold);
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  font-weight: 800;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.hint-text {
+  font-size: 0.83rem;
+  text-align: center;
+}
+
+.names {
+  font-size: 0.96rem;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.saints-boxes {
+  display: grid;
+  gap: 10px;
+}
+
+.saint-box {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--box-bg);
+  border: 1px solid var(--box-border);
+  border-radius: 16px;
+  padding: 9px 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.08s ease;
+}
+
+.saint-box:hover {
+  border-color: var(--gold);
+  background: var(--box-hover);
+}
+
+.saint-box:active {
+  transform: scale(0.98);
+}
+
+.saint-avatar-wrap {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 2px solid var(--gold);
+  background: var(--card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.saint-avatar-fallback {
+  color: var(--gold);
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+.saint-avatar {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.saint-box-title {
+  flex: 1;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.saint-box-arrow {
+  color: var(--gold);
+  font-size: 1.5rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.btn-more {
+  width: 100%;
+  padding: 10px;
+  border-radius: 12px;
+  background: transparent;
+  border: 1.5px dashed var(--gold);
+  color: var(--gold);
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* === ΚΟΜΨΗ ΚΑΤΩ ΜΠΑΡΑ (ΡΑΔΙΟΦΩΝΟ, ΕΟΡΤΟΛΟΓΙΟ, ΘΕΜΑΤΑ) === */
+
+.bottom-nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 58px;
+  padding: 8px 6px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+}
+
+.nav-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.nav-btn:active {
+  transform: scale(0.96);
+}
+
+.nav-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.hidden {
+  display: none;
+}
+
+/* === ΠΑΝΕΛ ΑΓΙΟΥ ΜΕ ΕΙΚΟΝΑ ΣΤΟ ΦΟΝΤΟ === */
+
+.saint-detail-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.detail-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  opacity: 0.28;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.detail-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--detail-scrim);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.detail-content {
+  position: relative;
+  z-index: 2;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.panel-head h3 {
+  color: var(--gold);
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.btn-close {
+  background: var(--box-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  font-size: 1.05rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.detail-section {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.detail-heading {
+  color: var(--gold);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 6px;
+}
+
+.panel-text {
+  line-height: 1.65;
+  font-size: 1.02rem;
+  margin-bottom: 10px;
+  white-space: pre-line;
+}
+
+/* === ΠΛΑΪΝΟ ΣΥΡΤΑΡΙ ΟΙΚΟΓΕΝΕΙΑΣ === */
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.58);
+  z-index: 90;
+}
+
+.family-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(92vw, 420px);
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  background: var(--card);
+  border-left: 2px solid var(--gold);
+  padding: 18px 16px 32px;
+  z-index: 100;
+  box-shadow: -8px 0 28px rgba(0, 0, 0, 0.45);
+}
+
+.upcoming-box {
+  background: var(--box-bg);
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  padding: 12px;
+  display: grid;
+  gap: 6px;
+}
+
+.reminder-line {
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.reminder-line.today {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+/* === ΣΤΑΘΜΟΙ, ΑΝΑΖΗΤΗΣΗ & ΦΟΡΜΕΣ === */
+
+.stations-list {
+  display: grid;
+  gap: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.search-row input,
+.form-field input,
+.form-field select {
+  width: 100%;
+  padding: 11px 13px;
+  font-size: 0.98rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+  color: var(--text);
+}
+
+.search-row input {
+  flex: 1;
+  width: auto;
+}
+
+.family-form {
+  display: grid;
+  gap: 10px;
+}
+
+.form-field {
+  display: grid;
+  gap: 4px;
+}
+
+.form-field label {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.date-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 10px;
+}
+
+.family-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.family-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: var(--box-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px;
+}
+
+.family-item.is-today {
+  border-color: var(--gold);
+  border-width: 2px;
+}
+
+.family-item-info {
+  display: grid;
+  gap: 2px;
+}
+
+.family-item-name {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.family-badge {
+  font-size: 0.78rem;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  padding: 5px 8px;
+  white-space: nowrap;
+}
+
+.btn-delete {
+  background: #401b1b;
+  color: #ffb3b3;
+  border: 1px solid #7d2c2c;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.search-results {
+  display: grid;
+  gap: 10px;
+}
+
+.result-item {
+  background: var(--box-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.result-item strong {
+  color: var(--gold);
+}
+
+.result-saints {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}/* === ΠΙΟ ΚΑΘΑΡΗ ΕΙΚΟΝΑ ΣΤΟ ΦΟΝΤΟ ΤΗΣ ΚΑΡΤΑΣ ΑΓΙΟΥ === */
+.saint-detail-panel {
+  min-height: 360px;
+}
+
+.detail-bg-img {
+  opacity: 0.9;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+/* Στον υπολογιστή δείχνει ολόκληρη την εικόνα με απαλό σβήσιμο στις άκρες */
+@media (min-width: 600px) {
+  .detail-bg-img {
+    object-fit: contain;
+    object-position: center center;
+    -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 90%);
+    mask-image: radial-gradient(ellipse at center, black 45%, transparent 90%);
+  }
+}
+
+/* Πιο ελαφρύ πέπλο για τα σκούρα θέματα */
+body[data-theme] {
+  --detail-scrim: linear-gradient(
+    180deg,
+    rgba(15, 12, 10, 0.25) 0%,
+    rgba(15, 12, 10, 0.55) 55%,
+    rgba(15, 12, 10, 0.78) 100%
+  );
+  --detail-text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+}
+
+/* Πιο ελαφρύ πέπλο για τα 3 ανοιχτά θέματα */
+body[data-theme="parchment"],
+body[data-theme="light-liturgical"],
+body[data-theme="marble-gold"] {
+  --detail-scrim: linear-gradient(
+    180deg,
+    rgba(255, 250, 240, 0.32) 0%,
+    rgba(255, 250, 240, 0.62) 55%,
+    rgba(255, 250, 240, 0.84) 100%
+  );
+  --detail-text-shadow: 0 1px 4px rgba(255, 255, 255, 0.95);
+}
+
+.detail-content h3,
+.detail-content h4,
+.detail-content p {
+  text-shadow: var(--detail-text-shadow);
+}
