@@ -4,10 +4,10 @@
   "description": "Το μέγα ραδιόφωνο που μιλάει στην ψυχή μας",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "fullscreen": "standalone",
   "orientation": "portrait",
-  "background_color": "#1c2419",
-  "theme_color": "#1c2419",
+  "background_color": "#162435",
+  "theme_color": "#162435",
   "icons": [
     {
       "src": "images/192.png",
